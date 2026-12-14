@@ -5,30 +5,29 @@
 **License:** MIT (`LICENSE`)  
 **Standard:** `CHAINOFGENERATION/1.0` (SHA-256 Hash Chain)  
 **Machine Ledger:** [`CHAINOFGENERATION.json`](CHAINOFGENERATION.json)  
-**Chain Head (`SHA-256`):** `770c7c4b2e7b6f86a61d370c50faa21777155d7b8d2669629ebea15941dcc979`  
+**Chain Head (`SHA-256`):** `7e5404db09ce63f086480b166cd54726fedd08032b585745af903ed05edf0e76`  
 
 ---
 
-## 1. Purpose & Public-Interest Precedent
+## 1. Ledger Protocol & Invariants
 
-This **cryptographic `CHAINOFGENERATION` ledger** hash-chains the SHA-256 digests, origin, human direction, and AI-assisted generation lineage of every artifact published in this repository.
+The **Pixels NYC `CHAINOFGENERATION` cryptographic ledger** is intentionally minimal, privacy-preserving, and completely **provider-agnostic**:
 
-**Pixels NYC** publishes cryptographic `CHAINOFGENERATION` ledgers across its public MIT-licensed templates to:
-1. **Provide tamper-evident provenance** proving published code is clean-room, open-licensed, and free of undisclosed proprietary encumbrances.
-2. **Protect the public, independent builders, and NYC industries** against predatory copyright, trade-secret, or intellectual-property claims over common patterns, templates, and AI-assisted code.
-3. **Maintain transparent legal compliance** aligned with current copyright, open-source licensing, and AI-generation legal proceedings in the technology sector.
-
-> **Note:** Pixels NYC studies and publishes open legal research and public-interest counsel frameworks across major NYC industries; nothing in this ledger constitutes formal attorney-client representation for a specific dispute.
+- **`aigenerated=true` (Universal Constant):** Every entry in the ledger takes `aigenerated=true` across all artifacts.
+- **Provider-Agnostic:** No model vendor, provider name, model ID, or API platform is recorded or required.
+- **Single Tracked Variable (`humanintheloop`):** The ledger accounts for **one variable only** — `humanintheloop=true` or `humanintheloop=false`.
+- **Zero Human Identity Verification:** The ledger does **not** record, hash, store, or require humans to verify their identity.
+- **LLMs as Separate Entities:** Regardless of whether `humanintheloop` is `true` or `false`, this ledger treats LLMs as their own entities separate from the humans steering them.
 
 ---
 
 ## 2. Cryptographic Hash Chain (`SHA-256`)
 
-| Entry ID | Timestamp (UTC) | Artifacts & SHA-256 Digests | Chain Link (`prev` -> `entry_hash`) | License |
+| Entry ID | `aigenerated` | `humanintheloop` | Artifacts & SHA-256 Digests | Chain Link (`prev` -> `entry_hash`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `COG-2026-001` | `2026-12-14T23:30:00Z` | `themes.json` (`b094b323db022cd5…`) | `000000000000…` -> `8e81ecc7c9ae…` | MIT |
-| `COG-2026-002` | `2026-12-14T23:30:01Z` | `theme-engine.css` (`8e28354d97957d08…`)<br>`theme-engine.js` (`f439c884637c5b76…`) | `8e81ecc7c9ae…` -> `cadb8fd1314f…` | MIT |
-| `COG-2026-003` | `2026-12-14T23:30:02Z` | `LICENSE` (`e99b0ab9c9419238…`)<br>`README.md` (`cdf60dedd8ab0625…`) | `cadb8fd1314f…` -> `770c7c4b2e7b…` | MIT |
+| `COG-2026-001` | `true` | `true` | `themes.json` (`b094b323db022cd5…`) | `000000000000…` -> `f91bc326d8a2…` |
+| `COG-2026-002` | `true` | `true` | `theme-engine.css` (`8e28354d97957d08…`)<br>`theme-engine.js` (`f439c884637c5b76…`) | `f91bc326d8a2…` -> `86d7a4af2b04…` |
+| `COG-2026-003` | `true` | `true` | `LICENSE` (`e99b0ab9c9419238…`)<br>`README.md` (`cdf60dedd8ab0625…`) | `86d7a4af2b04…` -> `7e5404db09ce…` |
 
 Full uncompressed digests and canonical payloads are recorded in [`CHAINOFGENERATION.json`](CHAINOFGENERATION.json).
 
@@ -36,7 +35,7 @@ Full uncompressed digests and canonical payloads are recorded in [`CHAINOFGENERA
 
 ## 3. Independent Verification
 
-Anyone can verify every file digest and the entire SHA-256 hash chain locally with zero external dependencies:
+Verify every file digest, protocol invariant, and the full SHA-256 hash chain with zero external dependencies:
 
 ```bash
 python3 - <<'PY'
@@ -44,8 +43,17 @@ import hashlib, json
 from pathlib import Path
 
 ledger = json.loads(Path("CHAINOFGENERATION.json").read_text())
+inv = ledger["invariants"]
+assert inv["aigenerated"] is True
+assert inv["provider_agnostic"] is True
+assert inv["tracked_variable"] == "humanintheloop"
+assert inv["human_identity_recorded"] is False
+assert inv["llm_as_separate_entity"] is True
+
 prev = ledger["genesis_hash"]
 for e in ledger["entries"]:
+    assert e["aigenerated"] is True, f"aigenerated must be true at {e['id']}"
+    assert isinstance(e["humanintheloop"], bool), f"humanintheloop must be bool at {e['id']}"
     assert e["prev_hash"] == prev, f"Broken chain at {e['id']}"
     for a in e["artifacts"]:
         got = hashlib.sha256(Path(a["path"]).read_bytes()).hexdigest()
@@ -61,7 +69,7 @@ PY
 
 ---
 
-## 4. Clean-Room & Non-Encumbrance Attestation
+## 4. Public-Interest Precedent & Clean-Room Boundary
 
-- **No Private Upstream Leakage:** While Pixels NYC's internal operating system (**PiX OS**, whose FnaF and AVN licenses are non-exclusive, non-binding pre-release drafts set to reach `v0.9000` prior to initial public release) powers the organization internally, this repository contains **exclusively** clean-room, MIT-licensed public code templates.
-- **Downstream Rights:** Any individual, student, studio, non-profit, or organization may copy, modify, embed, and redistribute these templates under the MIT License without fear of retroactive proprietary claims.
+- **Defending the Public:** Published under the **MIT License** to protect independent builders and NYC industries against predatory copyright and property claims while staying aligned with current legal proceedings in tech.
+- **Internal Engine Boundary:** Pixels NYC's internal operating system (**PiX OS**, whose FnaF and AVN licenses are non-exclusive, non-binding pre-release drafts set to reach `v0.9000` prior to initial public release) is separate from this MIT template repository.

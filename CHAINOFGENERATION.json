@@ -4,13 +4,22 @@
   "organization": "Pixels NYC (Public-Interest Non-Profit Mission)",
   "license": "MIT",
   "hash_algorithm": "SHA-256",
+  "invariants": {
+    "aigenerated": true,
+    "provider_agnostic": true,
+    "tracked_variable": "humanintheloop",
+    "human_identity_recorded": false,
+    "llm_as_separate_entity": true
+  },
   "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "chain_head": "770c7c4b2e7b6f86a61d370c50faa21777155d7b8d2669629ebea15941dcc979",
+  "chain_head": "7e5404db09ce63f086480b166cd54726fedd08032b585745af903ed05edf0e76",
   "entries": [
     {
       "id": "COG-2026-001",
-      "timestamp_utc": "2026-12-14T23:30:00Z",
+      "timestamp_utc": "2026-12-14T23:35:00Z",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "aigenerated": true,
+      "humanintheloop": true,
       "artifacts": [
         {
           "path": "themes.json",
@@ -18,14 +27,15 @@
           "bytes": 53274
         }
       ],
-      "origin": "Programmatically derived from open community ANSI-16 terminal palettes (Flexoki, Catppuccin, Gruvbox, Nord, Tokyo Night, Rose Pine, Everforest, Kanagawa, Solarized, etc.) into normalized semantic CSS custom properties (--fx-*). Color values and token mappings are factual/functional definitions.",
       "license": "MIT",
-      "entry_hash": "8e81ecc7c9ae448960030eff9fd0ba7e4736bf0d19405c374acd743b4b3bd65b"
+      "entry_hash": "f91bc326d8a2ec6a753582d21370554c1fbab051f5388d30acb65f88c9118f1b"
     },
     {
       "id": "COG-2026-002",
-      "timestamp_utc": "2026-12-14T23:30:01Z",
-      "prev_hash": "8e81ecc7c9ae448960030eff9fd0ba7e4736bf0d19405c374acd743b4b3bd65b",
+      "timestamp_utc": "2026-12-14T23:35:01Z",
+      "prev_hash": "f91bc326d8a2ec6a753582d21370554c1fbab051f5388d30acb65f88c9118f1b",
+      "aigenerated": true,
+      "humanintheloop": true,
       "artifacts": [
         {
           "path": "theme-engine.css",
@@ -38,14 +48,15 @@
           "bytes": 4334
         }
       ],
-      "origin": "Human-directed, LLM-assisted clean-room implementation of a zero-dependency client-side CSS custom property loader and 4x4 ordered Bayer SVG dither generator.",
       "license": "MIT",
-      "entry_hash": "cadb8fd1314f2e9ec15dfb1fc741cc76d6b2cfd06c9f514067bd2b2096bc60e9"
+      "entry_hash": "86d7a4af2b047c5c72871d5232e00698f06f9a24811e11c3f904b60ae8af41b2"
     },
     {
       "id": "COG-2026-003",
-      "timestamp_utc": "2026-12-14T23:30:02Z",
-      "prev_hash": "cadb8fd1314f2e9ec15dfb1fc741cc76d6b2cfd06c9f514067bd2b2096bc60e9",
+      "timestamp_utc": "2026-12-14T23:35:02Z",
+      "prev_hash": "86d7a4af2b047c5c72871d5232e00698f06f9a24811e11c3f904b60ae8af41b2",
+      "aigenerated": true,
+      "humanintheloop": true,
       "artifacts": [
         {
           "path": "LICENSE",
@@ -58,9 +69,8 @@
           "bytes": 2384
         }
       ],
-      "origin": "Standard MIT License text and Pixels NYC non-profit open-source template documentation.",
       "license": "MIT",
-      "entry_hash": "770c7c4b2e7b6f86a61d370c50faa21777155d7b8d2669629ebea15941dcc979"
+      "entry_hash": "7e5404db09ce63f086480b166cd54726fedd08032b585745af903ed05edf0e76"
     }
   ]
 }
