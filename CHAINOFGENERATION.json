@@ -5,7 +5,7 @@
   "license": "MIT",
   "hash_algorithm": "SHA-256",
   "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "chain_head": "7123045b28684d144618cdf2a7f37fb2e4dd44df5df6f4b255016e344296ddce",
+  "chain_head": "770c7c4b2e7b6f86a61d370c50faa21777155d7b8d2669629ebea15941dcc979",
   "entries": [
     {
       "id": "COG-2026-001",
@@ -54,13 +54,13 @@
         },
         {
           "path": "README.md",
-          "sha256": "abeea34e8c809925e5d624a4ba2f04d162ffa5ed74d773d48679348b27a79005",
-          "bytes": 2318
+          "sha256": "cdf60dedd8ab062528a223f2a844c79003c2397e7093305d69e87592982f6908",
+          "bytes": 2384
         }
       ],
       "origin": "Standard MIT License text and Pixels NYC non-profit open-source template documentation.",
       "license": "MIT",
-      "entry_hash": "7123045b28684d144618cdf2a7f37fb2e4dd44df5df6f4b255016e344296ddce"
+      "entry_hash": "770c7c4b2e7b6f86a61d370c50faa21777155d7b8d2669629ebea15941dcc979"
     }
   ]
 }

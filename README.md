@@ -33,5 +33,5 @@ Part of the **Pixels NYC** non-profit mission: providing high-quality, MIT-licen
 ## Pixels NYC Mission & Boundary
 
 - **Public Templates (`pixels-nyc`)**: Open-sourced under the **MIT License** with **cryptographic `CHAINOFGENERATION` ledgers** to prove clean-room provenance and defend public builders against predatory IP claims.
-- **Internal Engine (`PiX OS` → `v0.9000`)**: The internal Linux operating system powering Pixels NYC's operations is governed separately under the [FnaF v1.0 & AVN v1.0 licenses](https://github.com/pixels-nyc/pixos) on its path to `v0.9000`.
+- **Internal Engine (`PiX OS`)**: The internal Linux operating system powering Pixels NYC's operations is governed separately under the [FnaF & AVN pre-release license drafts](https://github.com/pixels-nyc/pixos) (both **non-exclusive and non-binding**, set to reach `v0.9000` prior to initial public release).
 - **Live Hub**: [`https://pixels-nyc.github.io/`](https://pixels-nyc.github.io/)

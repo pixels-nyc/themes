@@ -5,7 +5,7 @@
 **License:** MIT (`LICENSE`)  
 **Standard:** `CHAINOFGENERATION/1.0` (SHA-256 Hash Chain)  
 **Machine Ledger:** [`CHAINOFGENERATION.json`](CHAINOFGENERATION.json)  
-**Chain Head (`SHA-256`):** `7123045b28684d144618cdf2a7f37fb2e4dd44df5df6f4b255016e344296ddce`  
+**Chain Head (`SHA-256`):** `770c7c4b2e7b6f86a61d370c50faa21777155d7b8d2669629ebea15941dcc979`  
 
 ---
 
@@ -28,7 +28,7 @@ This **cryptographic `CHAINOFGENERATION` ledger** hash-chains the SHA-256 digest
 | :--- | :--- | :--- | :--- | :--- |
 | `COG-2026-001` | `2026-12-14T23:30:00Z` | `themes.json` (`b094b323db022cd5…`) | `000000000000…` -> `8e81ecc7c9ae…` | MIT |
 | `COG-2026-002` | `2026-12-14T23:30:01Z` | `theme-engine.css` (`8e28354d97957d08…`)<br>`theme-engine.js` (`f439c884637c5b76…`) | `8e81ecc7c9ae…` -> `cadb8fd1314f…` | MIT |
-| `COG-2026-003` | `2026-12-14T23:30:02Z` | `LICENSE` (`e99b0ab9c9419238…`)<br>`README.md` (`abeea34e8c809925…`) | `cadb8fd1314f…` -> `7123045b2868…` | MIT |
+| `COG-2026-003` | `2026-12-14T23:30:02Z` | `LICENSE` (`e99b0ab9c9419238…`)<br>`README.md` (`cdf60dedd8ab0625…`) | `cadb8fd1314f…` -> `770c7c4b2e7b…` | MIT |
 
 Full uncompressed digests and canonical payloads are recorded in [`CHAINOFGENERATION.json`](CHAINOFGENERATION.json).
 
@@ -63,5 +63,5 @@ PY
 
 ## 4. Clean-Room & Non-Encumbrance Attestation
 
-- **No Private Upstream Leakage:** While Pixels NYC's internal operating system (**PiX OS**, targeting `v0.9000` under the FnaF v1.0 + AVN v1.0 licenses) powers the organization internally, this repository contains **exclusively** clean-room, MIT-licensed public code templates.
+- **No Private Upstream Leakage:** While Pixels NYC's internal operating system (**PiX OS**, whose FnaF and AVN licenses are non-exclusive, non-binding pre-release drafts set to reach `v0.9000` prior to initial public release) powers the organization internally, this repository contains **exclusively** clean-room, MIT-licensed public code templates.
 - **Downstream Rights:** Any individual, student, studio, non-profit, or organization may copy, modify, embed, and redistribute these templates under the MIT License without fear of retroactive proprietary claims.
