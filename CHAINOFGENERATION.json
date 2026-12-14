@@ -1,62 +1,24 @@
 {
-  "standard": "CHAINOFGENERATION/1.0",
+  "protocol": "CHAINOFGENERATION/1.0",
   "repository": "pixels-nyc/themes",
-  "organization": "Pixels NYC (Public-Interest Non-Profit Mission)",
   "license": "MIT",
-  "hash_algorithm": "SHA-256",
   "invariants": {
     "aigenerated": true,
     "provider_agnostic": true,
-    "tracked_variable": "humanintheloop",
-    "human_identity_recorded": false,
-    "llm_as_separate_entity": true
+    "tracked_variables": [
+      "humanintheloop"
+    ],
+    "human_identity_verification": false,
+    "llm_entity_separation": true
   },
-  "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "chain_head": "7e5404db09ce63f086480b166cd54726fedd08032b585745af903ed05edf0e76",
   "entries": [
     {
-      "id": "COG-2026-001",
-      "timestamp_utc": "2026-12-14T23:35:00Z",
-      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "timestamp_utc": "2026-12-14T23:46:10Z",
       "aigenerated": true,
       "humanintheloop": true,
-      "artifacts": [
-        {
-          "path": "themes.json",
-          "sha256": "b094b323db022cd56f64ea8c9c7c11f804de823223b70a8c70830589a8a20be4",
-          "bytes": 53274
-        }
-      ],
-      "license": "MIT",
-      "entry_hash": "f91bc326d8a2ec6a753582d21370554c1fbab051f5388d30acb65f88c9118f1b"
-    },
-    {
-      "id": "COG-2026-002",
-      "timestamp_utc": "2026-12-14T23:35:01Z",
-      "prev_hash": "f91bc326d8a2ec6a753582d21370554c1fbab051f5388d30acb65f88c9118f1b",
-      "aigenerated": true,
-      "humanintheloop": true,
-      "artifacts": [
-        {
-          "path": "theme-engine.css",
-          "sha256": "8e28354d97957d087d901bbabf6f569d582e79cec17df1a8aa574202f9c91186",
-          "bytes": 1691
-        },
-        {
-          "path": "theme-engine.js",
-          "sha256": "f439c884637c5b763cb58ffbc5093637d65941fa8af1a0df8211fe5522f4fe19",
-          "bytes": 4334
-        }
-      ],
-      "license": "MIT",
-      "entry_hash": "86d7a4af2b047c5c72871d5232e00698f06f9a24811e11c3f904b60ae8af41b2"
-    },
-    {
-      "id": "COG-2026-003",
-      "timestamp_utc": "2026-12-14T23:35:02Z",
-      "prev_hash": "86d7a4af2b047c5c72871d5232e00698f06f9a24811e11c3f904b60ae8af41b2",
-      "aigenerated": true,
-      "humanintheloop": true,
+      "git_tree_sha": "687c7f82d98dfdc9c24023ba4e41cf0aeb404924",
+      "note": "CHAINOFGENERATION/1.0 schema alignment & Git tree anchoring for 67-theme MIT engine",
       "artifacts": [
         {
           "path": "LICENSE",
@@ -67,10 +29,26 @@
           "path": "README.md",
           "sha256": "cdf60dedd8ab062528a223f2a844c79003c2397e7093305d69e87592982f6908",
           "bytes": 2384
+        },
+        {
+          "path": "theme-engine.css",
+          "sha256": "8e28354d97957d087d901bbabf6f569d582e79cec17df1a8aa574202f9c91186",
+          "bytes": 1691
+        },
+        {
+          "path": "theme-engine.js",
+          "sha256": "f439c884637c5b763cb58ffbc5093637d65941fa8af1a0df8211fe5522f4fe19",
+          "bytes": 4334
+        },
+        {
+          "path": "themes.json",
+          "sha256": "b094b323db022cd56f64ea8c9c7c11f804de823223b70a8c70830589a8a20be4",
+          "bytes": 53274
         }
       ],
-      "license": "MIT",
-      "entry_hash": "7e5404db09ce63f086480b166cd54726fedd08032b585745af903ed05edf0e76"
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "0bc39df0b8812a8832162ad7c47d8d6f13ba92a9df042ed4938de37a18f3162f"
     }
-  ]
+  ],
+  "head_hash": "0bc39df0b8812a8832162ad7c47d8d6f13ba92a9df042ed4938de37a18f3162f"
 }
