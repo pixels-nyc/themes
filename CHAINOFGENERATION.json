@@ -1,0 +1,66 @@
+{
+  "standard": "CHAINOFGENERATION/1.0",
+  "repository": "pixels-nyc/themes",
+  "organization": "Pixels NYC (Public-Interest Non-Profit Mission)",
+  "license": "MIT",
+  "hash_algorithm": "SHA-256",
+  "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "chain_head": "7123045b28684d144618cdf2a7f37fb2e4dd44df5df6f4b255016e344296ddce",
+  "entries": [
+    {
+      "id": "COG-2026-001",
+      "timestamp_utc": "2026-12-14T23:30:00Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "artifacts": [
+        {
+          "path": "themes.json",
+          "sha256": "b094b323db022cd56f64ea8c9c7c11f804de823223b70a8c70830589a8a20be4",
+          "bytes": 53274
+        }
+      ],
+      "origin": "Programmatically derived from open community ANSI-16 terminal palettes (Flexoki, Catppuccin, Gruvbox, Nord, Tokyo Night, Rose Pine, Everforest, Kanagawa, Solarized, etc.) into normalized semantic CSS custom properties (--fx-*). Color values and token mappings are factual/functional definitions.",
+      "license": "MIT",
+      "entry_hash": "8e81ecc7c9ae448960030eff9fd0ba7e4736bf0d19405c374acd743b4b3bd65b"
+    },
+    {
+      "id": "COG-2026-002",
+      "timestamp_utc": "2026-12-14T23:30:01Z",
+      "prev_hash": "8e81ecc7c9ae448960030eff9fd0ba7e4736bf0d19405c374acd743b4b3bd65b",
+      "artifacts": [
+        {
+          "path": "theme-engine.css",
+          "sha256": "8e28354d97957d087d901bbabf6f569d582e79cec17df1a8aa574202f9c91186",
+          "bytes": 1691
+        },
+        {
+          "path": "theme-engine.js",
+          "sha256": "f439c884637c5b763cb58ffbc5093637d65941fa8af1a0df8211fe5522f4fe19",
+          "bytes": 4334
+        }
+      ],
+      "origin": "Human-directed, LLM-assisted clean-room implementation of a zero-dependency client-side CSS custom property loader and 4x4 ordered Bayer SVG dither generator.",
+      "license": "MIT",
+      "entry_hash": "cadb8fd1314f2e9ec15dfb1fc741cc76d6b2cfd06c9f514067bd2b2096bc60e9"
+    },
+    {
+      "id": "COG-2026-003",
+      "timestamp_utc": "2026-12-14T23:30:02Z",
+      "prev_hash": "cadb8fd1314f2e9ec15dfb1fc741cc76d6b2cfd06c9f514067bd2b2096bc60e9",
+      "artifacts": [
+        {
+          "path": "LICENSE",
+          "sha256": "e99b0ab9c9419238e384f435ee8258a2f52f2c19f62e30b121be6ff2a44ea44b",
+          "bytes": 1067
+        },
+        {
+          "path": "README.md",
+          "sha256": "abeea34e8c809925e5d624a4ba2f04d162ffa5ed74d773d48679348b27a79005",
+          "bytes": 2318
+        }
+      ],
+      "origin": "Standard MIT License text and Pixels NYC non-profit open-source template documentation.",
+      "license": "MIT",
+      "entry_hash": "7123045b28684d144618cdf2a7f37fb2e4dd44df5df6f4b255016e344296ddce"
+    }
+  ]
+}

@@ -1,18 +1,20 @@
-# CHAINOFGENERATION Ledger
+# CHAINOFGENERATION — Cryptographic Provenance Ledger
 
 **Repository:** `pixels-nyc/themes`  
 **Organization:** Pixels NYC (Public-Interest Non-Profit Mission)  
 **License:** MIT (`LICENSE`)  
-**Ledger Standard:** `CHAINOFGENERATION` v1.0  
+**Standard:** `CHAINOFGENERATION/1.0` (SHA-256 Hash Chain)  
+**Machine Ledger:** [`CHAINOFGENERATION.json`](CHAINOFGENERATION.json)  
+**Chain Head (`SHA-256`):** `7123045b28684d144618cdf2a7f37fb2e4dd44df5df6f4b255016e344296ddce`  
 
 ---
 
 ## 1. Purpose & Public-Interest Precedent
 
-This `CHAINOFGENERATION` ledger records the origin, derivation, human direction, and AI-assisted generation lineage of every artifact published in this repository.
+This **cryptographic `CHAINOFGENERATION` ledger** hash-chains the SHA-256 digests, origin, human direction, and AI-assisted generation lineage of every artifact published in this repository.
 
-**Pixels NYC** maintains `CHAINOFGENERATION` ledgers across its public MIT-licensed templates to:
-1. **Establish clear provenance** showing that published code is clean-room, open-licensed, and free of undisclosed proprietary encumbrances.
+**Pixels NYC** publishes cryptographic `CHAINOFGENERATION` ledgers across its public MIT-licensed templates to:
+1. **Provide tamper-evident provenance** proving published code is clean-room, open-licensed, and free of undisclosed proprietary encumbrances.
 2. **Protect the public, independent builders, and NYC industries** against predatory copyright, trade-secret, or intellectual-property claims over common patterns, templates, and AI-assisted code.
 3. **Maintain transparent legal compliance** aligned with current copyright, open-source licensing, and AI-generation legal proceedings in the technology sector.
 
@@ -20,18 +22,46 @@ This `CHAINOFGENERATION` ledger records the origin, derivation, human direction,
 
 ---
 
-## 2. Generation & Provenance Entries
+## 2. Cryptographic Hash Chain (`SHA-256`)
 
-| Entry ID | Date (UTC) | Artifact(s) | Origin & Generation Method | License Grant | Verification |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `COG-2026-001` | `2026-12-14` | `themes.json` | Derived programmatically from standard open terminal color palettes (Flexoki, Catppuccin, Gruvbox, Nord, Tokyo Night, Rose Pine, Everforest, Kanagawa, Solarized, and community ANSI-16 palettes) into normalized semantic CSS custom properties (`--fx-*`). Color values and CSS token mappings are factual/functional interface definitions. | MIT | Clean-room numeric token export; zero proprietary source code included. |
-| `COG-2026-002` | `2026-12-14` | `theme-engine.css`, `theme-engine.js` | Human-directed, LLM-assisted clean-room implementation of a zero-dependency client-side CSS variable loader and 4×4 ordered Bayer SVG dither generator. | MIT | Original implementation authored for Pixels NYC public template release. |
-| `COG-2026-003` | `2026-12-14` | `README.md`, `CHAINOFGENERATION.md`, `LICENSE` | Authored under Pixels NYC non-profit open-source charter; standard MIT License text. | MIT | Dedicated to public MIT reuse across all domains and operating systems. |
+| Entry ID | Timestamp (UTC) | Artifacts & SHA-256 Digests | Chain Link (`prev` -> `entry_hash`) | License |
+| :--- | :--- | :--- | :--- | :--- |
+| `COG-2026-001` | `2026-12-14T23:30:00Z` | `themes.json` (`b094b323db022cd5…`) | `000000000000…` -> `8e81ecc7c9ae…` | MIT |
+| `COG-2026-002` | `2026-12-14T23:30:01Z` | `theme-engine.css` (`8e28354d97957d08…`)<br>`theme-engine.js` (`f439c884637c5b76…`) | `8e81ecc7c9ae…` -> `cadb8fd1314f…` | MIT |
+| `COG-2026-003` | `2026-12-14T23:30:02Z` | `LICENSE` (`e99b0ab9c9419238…`)<br>`README.md` (`abeea34e8c809925…`) | `cadb8fd1314f…` -> `7123045b2868…` | MIT |
+
+Full uncompressed digests and canonical payloads are recorded in [`CHAINOFGENERATION.json`](CHAINOFGENERATION.json).
 
 ---
 
-## 3. Clean-Room & Non-Encumbrance Attestation
+## 3. Independent Verification
+
+Anyone can verify every file digest and the entire SHA-256 hash chain locally with zero external dependencies:
+
+```bash
+python3 - <<'PY'
+import hashlib, json
+from pathlib import Path
+
+ledger = json.loads(Path("CHAINOFGENERATION.json").read_text())
+prev = ledger["genesis_hash"]
+for e in ledger["entries"]:
+    assert e["prev_hash"] == prev, f"Broken chain at {e['id']}"
+    for a in e["artifacts"]:
+        got = hashlib.sha256(Path(a["path"]).read_bytes()).hexdigest()
+        assert got == a["sha256"], f"Digest mismatch for {a['path']}"
+    body = {k: v for k, v in e.items() if k != "entry_hash"}
+    eh = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    assert eh == e["entry_hash"], f"Entry hash mismatch at {e['id']}"
+    prev = eh
+assert prev == ledger["chain_head"], "Chain head mismatch"
+print("VERIFIED CHAINOFGENERATION HEAD:", prev)
+PY
+```
+
+---
+
+## 4. Clean-Room & Non-Encumbrance Attestation
 
 - **No Private Upstream Leakage:** While Pixels NYC's internal operating system (**PiX OS**, targeting `v0.9000` under the FnaF v1.0 + AVN v1.0 licenses) powers the organization internally, this repository contains **exclusively** clean-room, MIT-licensed public code templates.
-- **Public Verification:** Every release in `pixels-nyc/themes` is auditable via git commit history paired with sequential `COG-YYYY-NNN` entries in this ledger.
-- **Downstream Rights:** Any individual, student, studio, non-profit, or organization may copy, modify, embed, and redistribute these templates under the MIT License without fear of retroactive proprietary claims by Pixels NYC or third parties claiming ownership over public-domain/MIT patterns.
+- **Downstream Rights:** Any individual, student, studio, non-profit, or organization may copy, modify, embed, and redistribute these templates under the MIT License without fear of retroactive proprietary claims.
