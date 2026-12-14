@@ -1,0 +1,67 @@
+/* Pixels NYC — MIT Theme Engine (term_configurator web alternative)
+ * Zero-dependency semantic CSS token contract & 4x4 ordered Bayer dither rules.
+ * License: MIT (see LICENSE & CHAINOFGENERATION.md)
+ */
+:root {
+  color-scheme: dark;
+
+  --fx-paper: #1C1B1A;
+  --fx-bg: #100F0F;
+  --fx-bg-2: #282726;
+  --fx-ui: #282726;
+  --fx-ui-2: #343331;
+  --fx-ui-3: #403E3C;
+  --fx-tx: #CECDC3;
+  --fx-tx-2: #878580;
+  --fx-tx-3: #575653;
+
+  --fx-orange: #DA702C;
+  --fx-orange-dark: #BC5215;
+  --fx-orange-soft: rgba(218, 112, 44, 0.16);
+  --fx-accent-fg: #100F0F;
+  --fx-yellow: #D0A215;
+  --fx-yellow-soft: rgba(208, 162, 21, 0.16);
+  --fx-green: #879A39;
+  --fx-green-soft: rgba(135, 154, 57, 0.16);
+  --fx-cyan: #3AA99F;
+  --fx-blue: #4385BE;
+  --fx-purple: #8B7EC8;
+  --fx-red: #D14D41;
+
+  --shadow-dither: 4px 4px 0 0 #282726;
+  --shadow-dither-sm: 2px 2px 0 0 #282726;
+  --shadow-dither-accent: 3px 3px 0 0 rgba(218, 112, 44, 0.35);
+  --modal-backdrop: rgba(16, 15, 15, 0.62);
+
+  --dither-canvas: none;
+  --dither-rule: none;
+
+  /* Semantic aliases */
+  --bg: var(--fx-bg);
+  --surface: var(--fx-paper);
+  --surface-2: var(--fx-bg-2);
+  --border: var(--fx-ui-2);
+  --border-strong: var(--fx-ui-3);
+  --text: var(--fx-tx);
+  --muted: var(--fx-tx-2);
+  --accent: var(--fx-orange);
+  --accent-soft: var(--fx-orange-soft);
+  --accent-fg: var(--fx-accent-fg);
+  --ok: var(--fx-green);
+  --warn: var(--fx-yellow);
+  --err: var(--fx-red);
+}
+
+.dither-rule {
+  height: 4px;
+  width: 100%;
+  background-image: var(--dither-rule);
+  background-repeat: repeat-x;
+  border: 0;
+}
+
+html[data-pix-dither="off"] .dither-rule {
+  background-image: none;
+  height: 1px;
+  background-color: var(--fx-ui-2);
+}
